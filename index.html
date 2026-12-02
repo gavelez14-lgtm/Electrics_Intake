@@ -1,334 +1,824 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rotork US - Electric Actuator Selector</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6f8;color:#263746;font-family:Arial,Helvetica,sans-serif}
-#app{max-width:1120px;margin:28px auto;padding:0 14px}
-.shell{border:1px solid #c9d3db;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 10px #00000012}
-.top{border-top:7px solid #df171e;padding:20px 24px 16px;border-bottom:1px solid #d6dee5}
-.brand{font-size:12px;font-weight:800;letter-spacing:.08em;color:#bd151b}
-.top h1{font-size:25px;margin:4px 0 7px;color:#253846}
-.top p{font-size:14px;color:#5f6f7b;margin:0;line-height:1.45}
-.section{padding:20px 24px;border-bottom:1px solid #d6dee5}
-.section h2{font-size:17px;font-weight:700;color:#173d5d;margin:0 0 15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 17px}
-.span2{grid-column:span 2}
-label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#273c4a}
-input,select{width:100%;border:1px solid #b9c5cf;border-radius:3px;background:#fff;padding:9px 10px;font-size:14px;color:#263746}
-input:focus,select:focus{outline:2px solid #8bc5e6;outline-offset:1px}
-input[readonly]{background:#eef3f6}
-.hidden{display:none!important}
-.progressive{background:#f7fbfd;border:1px solid #d6e6ef;padding:11px;border-radius:4px}
-.calc{background:#eef6fa;border:1px solid #c9dfe9;padding:12px;font-size:13px;border-radius:3px;min-height:42px;line-height:1.6}
-.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-button{border:0;border-radius:3px;padding:11px 18px;font-weight:700;cursor:pointer}
-.primary{background:#df171e;color:#fff}
-.primary:hover{background:#bd151b}
-.secondary{background:#e7edf1;color:#284456}
-.error{color:#a31515;font-weight:700}
-.ok{color:#10723d;font-weight:700}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:7px 24px;font-size:13px;background:#eef6fa;border:1px solid #c9dfe9;border-radius:4px;padding:13px;margin-bottom:15px}
-.candidate{border:1px solid #d6dee5;border-left:4px solid #8799a6;padding:14px;margin-top:10px;background:#fff}
-.candidate.preferred{background:#f4faf7;border-left-color:#137a45}
-.candidate.review{background:#fffaf0;border-left-color:#d29a16}
-.tag{font-size:11px;font-weight:800;color:#657783;letter-spacing:.04em}
-.candidate h3{margin:3px 0 6px;font-size:19px;color:#223d50}
-.candidate p{font-size:13px;margin:4px 0;line-height:1.45}
-.metrics{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.pill{font-size:11px;background:#edf2f5;border:1px solid #d2dce2;padding:4px 7px;border-radius:12px}
-.comparison{width:100%;border-collapse:collapse;font-size:12px;margin-top:18px}
-.comparison th,.comparison td{border:1px solid #d4dde4;padding:9px;text-align:left;vertical-align:top}
-.comparison th{background:#173d5d;color:#fff}
-.comparison td:first-child{font-weight:700;background:#f4f6f8}
-.notice{font-size:12px;background:#fff7dc;border:1px solid #ead691;padding:11px;margin-top:15px;line-height:1.5}
-.status{margin-top:8px;font-size:12px;color:#687986}
-.footer{background:#f4f6f8;padding:12px 24px;color:#6b7782;font-size:11px}
-.dbstatus{float:right;font-size:11px;color:#667986}
 
-@media(max-width:760px){
-    #app{margin:0;padding:0}
-    .shell{border:0}
-    .grid{grid-template-columns:1fr}
-    .span2{grid-column:span 1}
-    .summary{grid-template-columns:1fr}
-    .top,.section{padding-left:16px;padding-right:16px}
-    .comparison{font-size:10px}
-    .comparison th,.comparison td{padding:5px}
+body{
+    margin:0;
+    background:#f4f6f8;
+    color:#243746;
+    font-family:Arial,Helvetica,sans-serif;
 }
 
-@media print{
-    body{background:#fff}
-    .actions{display:none}
-    #app{margin:0;max-width:none}
-    .shell{box-shadow:none}
+.app{
+    max-width:1120px;
+    margin:28px auto;
+    padding:0 14px;
+}
+
+.shell{
+    background:#fff;
+    border:1px solid #cad4dc;
+    border-radius:4px;
+    box-shadow:0 2px 10px #0001;
+    overflow:hidden;
+}
+
+.head{
+    border-top:7px solid #df171e;
+    padding:20px 24px;
+    border-bottom:1px solid #d6dee5;
+}
+
+.brand{
+    color:#bd151b;
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:.08em;
+}
+
+.head h1{
+    margin:5px 0 7px;
+    font-size:26px;
+}
+
+.head p{
+    margin:0;
+    color:#60717d;
+    font-size:14px;
+}
+
+.db{
+    float:right;
+    font-size:11px;
+    color:#527085;
+}
+
+.section{
+    padding:21px 24px;
+    border-bottom:1px solid #d6dee5;
+}
+
+.section h2{
+    margin:0 0 15px;
+    color:#123e60;
+    font-size:18px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px 18px;
+}
+
+.span2{
+    grid-column:span 2;
+}
+
+label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+input,
+select{
+    width:100%;
+    padding:10px;
+    border:1px solid #b6c4ce;
+    border-radius:3px;
+    background:#fff;
+    font-size:14px;
+}
+
+input[readonly]{
+    background:#edf3f6;
+}
+
+.progressive{
+    padding:10px;
+    background:#f5fbfe;
+    border:1px solid #d2e7f2;
+    border-radius:4px;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.calc,
+.summary{
+    padding:12px;
+    background:#eef7fb;
+    border:1px solid #c8dfe9;
+    border-radius:4px;
+    font-size:13px;
+}
+
+.actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+
+button{
+    border:0;
+    border-radius:3px;
+    padding:11px 18px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.primary{
+    background:#df171e;
+    color:#fff;
+}
+
+.primary:hover{
+    background:#c6141a;
+}
+
+.secondary{
+    background:#e7edf1;
+    color:#294858;
+}
+
+.error{
+    color:#a41414;
+    font-weight:700;
+}
+
+.ok{
+    color:#08723d;
+    font-weight:700;
+}
+
+.summary{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 24px;
+}
+
+.card{
+    border:1px solid #d4dde4;
+    border-left:4px solid #8296a3;
+    padding:14px;
+    margin-top:10px;
+}
+
+.card.best{
+    background:#f3faf6;
+    border-left-color:#16834d;
+}
+
+.card.review{
+    background:#fffaf0;
+    border-left-color:#db9b13;
+}
+
+.tag{
+    font-size:11px;
+    font-weight:800;
+    color:#667987;
+}
+
+.card h3{
+    margin:4px 0;
+}
+
+.pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:8px;
+}
+
+.pill{
+    font-size:11px;
+    padding:4px 7px;
+    border-radius:12px;
+    background:#edf2f5;
+    border:1px solid #d2dce2;
+}
+
+.notice{
+    margin-top:15px;
+    padding:11px;
+    background:#fff7dc;
+    border:1px solid #ead691;
+    font-size:12px;
+}
+
+.footer{
+    padding:12px 24px;
+    background:#f4f6f8;
+    color:#687783;
+    font-size:11px;
+}
+
+@media(max-width:760px){
+    .app{
+        margin:0;
+        padding:0;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .span2{
+        grid-column:span 1;
+    }
+
+    .summary{
+        grid-template-columns:1fr;
+    }
+
+    .head,
+    .section{
+        padding-left:16px;
+        padding-right:16px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div id="app">
+<div class="app">
 <div class="shell">
 
-<div class="top">
-    <span id="dbStatus" class="dbstatus">Loading model database...</span>
+<div class="head">
 
-    <div class="brand">ROTORK US</div>
+<span
+    class="db"
+    id="dbStatus">
+Initializing...
+</span>
 
-    <h1>Electric Actuator Selection Form</h1>
-
-    <p>
-        Enter the application requirements. The selector checks model-level
-        torque or thrust, operating time or speed, duty, power, valve limits,
-        and evidence status where verified product data is available.
-    </p>
+<div class="brand">
+ROTORK US
 </div>
 
-<form id="selectorForm" onsubmit="return false;">
+<h1>
+Electric Actuator Selection Form
+</h1>
+
+<p>
+Evidence-backed preliminary selection using torque or thrust,
+operating time or speed, application duty and power supply.
+</p>
+
+</div>
+
+
+<form
+    id="form"
+    onsubmit="return false;">
+
 
 <section class="section">
 
-<h2>Actuator Configuration</h2>
+<h2>
+Actuator Configuration
+</h2>
+
 
 <div class="grid">
 
+
 <div>
-<label>Valve Type *</label>
+
+<label>
+Valve Type *
+</label>
+
 <select id="valve">
-<option value="">- Select -</option>
-<option>Ball</option>
-<option>Butterfly</option>
-<option>Plug</option>
-<option>Gate</option>
-<option>Globe</option>
-<option>Knife Gate</option>
-<option>Damper</option>
-<option>Control Valve</option>
+
+<option value="">
+- Select -
+</option>
+
+<option>
+Ball
+</option>
+
+<option>
+Butterfly
+</option>
+
+<option>
+Plug
+</option>
+
+<option>
+Gate
+</option>
+
+<option>
+Globe
+</option>
+
+<option>
+Knife Gate
+</option>
+
+<option>
+Damper
+</option>
+
+<option>
+Control Valve
+</option>
+
 </select>
+
 </div>
 
+
 <div>
-<label>Application *</label>
+
+<label>
+Application *
+</label>
+
 <select id="duty">
-<option value="">- Select -</option>
-<option>On/Off</option>
-<option>Modulating / Positioning</option>
-<option>Emergency Shutdown / ESD</option>
-<option>Fail-Safe on Power Loss</option>
+
+<option value="">
+- Select -
+</option>
+
+<option>
+On/Off
+</option>
+
+<option>
+Modulating / Positioning
+</option>
+
+<option>
+Emergency Shutdown / ESD
+</option>
+
+<option>
+Fail-Safe on Power Loss
+</option>
+
 </select>
+
 </div>
+
 
 <div>
-<label>Output Motion</label>
-<input id="motion" readonly placeholder="Determined from valve">
+
+<label>
+Output Motion
+</label>
+
+<input
+    id="motion"
+    readonly
+    placeholder="Determined from valve">
+
 </div>
 
-<div id="turnsWrap" class="hidden progressive">
-<label>Valve Turns - Closed to Open *</label>
-<input id="turns" type="number" min="0.1" step="0.1" placeholder="Example: 25">
+
+<div
+    id="turnsBox"
+    class="hidden progressive">
+
+<label>
+Valve Turns *
+</label>
+
+<input
+    id="turns"
+    type="number"
+    min=".1"
+    step=".1"
+    placeholder="Closed to open">
+
 </div>
 
-<div id="stemWrap" class="hidden progressive">
-<label>Stem Type</label>
-<select id="stem">
-<option value="">- Select -</option>
-<option>Rising</option>
-<option>Non-rising</option>
-<option>Rotating</option>
-<option>Unknown</option>
-</select>
+
+<div
+    id="strokeBox"
+    class="hidden progressive">
+
+<label>
+Stroke *
+</label>
+
+<input
+    id="stroke"
+    type="number"
+    min=".1"
+    step="any">
+
 </div>
 
-<div id="strokeWrap" class="hidden progressive">
-<label>Valve Stroke *</label>
-<input id="stroke" type="number" min="0.1" step="any" placeholder="Enter stroke">
-</div>
 
-<div id="strokeUnitWrap" class="hidden progressive">
-<label>Stroke Units</label>
+<div
+    id="strokeUnitBox"
+    class="hidden progressive">
+
+<label>
+Stroke Unit
+</label>
+
 <select id="strokeUnit">
-<option>mm</option>
-<option>in</option>
+
+<option>
+mm
+</option>
+
+<option>
+in
+</option>
+
 </select>
+
 </div>
 
-<div>
-<label id="reqLabel">Required Torque *</label>
-<input id="req" type="number" min="0" step="any" placeholder="Enter value">
-</div>
 
 <div>
-<label>Units *</label>
+
+<label id="reqLabel">
+Required Torque *
+</label>
+
+<input
+    id="req"
+    type="number"
+    min="0"
+    step="any">
+
+</div>
+
+
+<div>
+
+<label>
+Units *
+</label>
+
 <select id="unit">
-<option>Nm</option>
-<option>lbf-ft</option>
-<option>lbf-in</option>
+
+<option>
+Nm
+</option>
+
+<option>
+lbf-ft
+</option>
+
+<option>
+lbf-in
+</option>
+
 </select>
+
 </div>
 
-<div>
-<label>Safety Factor</label>
-<input id="sf" type="number" min="1" max="3" step="0.05" value="1.25">
-</div>
 
 <div>
-<label id="limitLabel">Valve MAST</label>
-<input id="capacityLimit" type="number" min="0" step="any" placeholder="Recommended">
+
+<label>
+Safety Factor
+</label>
+
+<input
+    id="sf"
+    type="number"
+    min="1"
+    step=".05"
+    value="1.25">
+
 </div>
 
-<div>
-<label>Operating Time - Full Travel (seconds)</label>
-<input id="time" type="number" min="0" step="any" placeholder="Used for model filtering">
-</div>
 
 <div>
-<label>Starts per Hour</label>
-<input id="starts" type="number" min="0" step="1" placeholder="Optional">
+
+<label id="limitLabel">
+Valve MAST
+</label>
+
+<input
+    id="limit"
+    type="number"
+    min="0"
+    step="any"
+    placeholder="Recommended">
+
 </div>
 
+
 <div>
-<label>Power Supply *</label>
+
+<label>
+Full-Travel Time (seconds)
+</label>
+
+<input
+    id="time"
+    type="number"
+    min="0"
+    step="any"
+    placeholder="Used for model filtering">
+
+</div>
+
+
+<div>
+
+<label>
+Starts per Hour
+</label>
+
+<input
+    id="starts"
+    type="number"
+    min="0"
+    step="1"
+    placeholder="Optional">
+
+</div>
+
+
+<div>
+
+<label>
+Power Supply *
+</label>
+
 <select id="power">
-<option value="">- Select -</option>
-<option value="120vac">120 V AC, 1 phase</option>
-<option value="220vac">220/230 V AC, 1 phase</option>
-<option value="460vac">460 V AC, 3 phase</option>
-<option value="24vdc">24 VDC</option>
-<option value="other">Other / TBD</option>
+
+<option value="">
+- Select -
+</option>
+
+<option value="120vac">
+120 V AC, 1 phase
+</option>
+
+<option value="220vac">
+220/230 V AC, 1 phase
+</option>
+
+<option value="460vac">
+460 V AC, 3 phase
+</option>
+
+<option value="24vdc">
+24 VDC
+</option>
+
+<option value="other">
+Other / TBD
+</option>
+
 </select>
+
 </div>
 
+
 <div>
-<label>Hazardous Area</label>
+
+<label>
+Hazardous Area
+</label>
+
 <select id="haz">
-<option>No</option>
-<option>Yes</option>
+
+<option>
+No
+</option>
+
+<option>
+Yes
+</option>
+
 </select>
+
 </div>
 
-<div id="certWrap" class="hidden progressive">
-<label>Required Certification</label>
-<select id="cert">
-<option value="">- Select -</option>
-<option>NEC / Class & Division</option>
-<option>ATEX</option>
-<option>IECEx</option>
-<option>CSA / cCSAus</option>
-</select>
-</div>
 
 <div>
-<label>Controls</label>
+
+<label>
+Controls
+</label>
+
 <select id="control">
-<option>Discrete Open / Close</option>
-<option>4-20 mA</option>
-<option>Network / Fieldbus</option>
-<option>Other / TBD</option>
+
+<option>
+Discrete Open / Close
+</option>
+
+<option>
+4-20 mA
+</option>
+
+<option>
+Network / Fieldbus
+</option>
+
 </select>
+
 </div>
 
-<div id="safeWrap" class="hidden progressive">
-<label>Required Safe Action</label>
-<select id="safe">
-<option>Fail Closed</option>
-<option>Fail Open</option>
-<option>Fail in Place</option>
-<option>Fail to Defined Position</option>
-</select>
-</div>
-
-<div id="silWrap" class="hidden progressive">
-<label>SIL Requirement</label>
-<select id="sil">
-<option>None</option>
-<option>SIL 1</option>
-<option>SIL 2</option>
-<option>SIL 3</option>
-</select>
-</div>
 
 <div class="span2">
-<label>Calculated Design Requirement</label>
-<div id="calc" class="calc">Complete the required inputs.</div>
+
+<label>
+Calculated Design Requirement
+</label>
+
+<div
+    id="calc"
+    class="calc">
+
+Complete the required inputs.
+
 </div>
 
 </div>
+
+
+</div>
+
 
 <div class="actions">
-<button id="selectBtn" type="button" class="primary">
+
+<button
+    id="find"
+    type="button"
+    class="primary">
+
 Find Candidate Actuators
+
 </button>
+
 </div>
 
-<div id="message" class="status" aria-live="polite"></div>
+
+<div id="msg">
+</div>
+
 
 </section>
 
-<section id="resultsSection" class="section hidden">
 
-<h2>Candidate Actuator Comparison</h2>
+<section
+    id="results"
+    class="section hidden">
 
-<div id="summary" class="summary"></div>
 
-<div id="exactHeading" class="hidden">
-<h3>Model-Level Matches</h3>
+<h2>
+Candidate Actuator Comparison
+</h2>
+
+
+<div
+    id="summary"
+    class="summary">
 </div>
 
-<div id="exactCandidates"></div>
 
-<div id="reviewHeading" class="hidden">
-<h3>Engineering Review Candidates</h3>
+<div id="cards">
 </div>
 
-<div id="reviewCandidates"></div>
-
-<div id="compareWrap"></div>
 
 <div class="notice">
-<b>Preliminary selection only.</b>
-A model-level match means that the actuator passed the fields currently
-represented in the database. Exact mounting, certification, actuator options,
-valve interface, accessories, and formal configuration still require current
-approved Rotork sizing/configuration tools and controlled documentation.
+
+<b>
+Preliminary selection only.
+</b>
+
+Confirm mounting, hazardous certification, accessories,
+valve interface and final actuator configuration in approved
+Rotork sizing/configuration tools.
+
 </div>
 
+
 <div class="actions">
-<button type="button" id="editBtn" class="secondary">Edit Inputs</button>
-<button type="button" id="printBtn" class="secondary">Print</button>
-<button type="button" id="resetBtn" class="primary">Start New Selection</button>
+
+<button
+    type="button"
+    id="edit"
+    class="secondary">
+
+Edit Inputs
+
+</button>
+
+
+<button
+    type="button"
+    id="reset"
+    class="primary">
+
+Start New Selection
+
+</button>
+
 </div>
+
 
 </section>
 
 </form>
 
+
 <div class="footer">
-Rotork - Evidence-backed preliminary selector - Database schema
-<span id="schemaVersion">-</span>
+Rotork - Self-contained selector - Database schema 0.3.0
 </div>
+
 
 </div>
 </div>
 
-<script src="./rotork-electric-actuator-model-database.js"></script>
 
 <script>
+
 (function(){
 
 "use strict";
 
-var root = document.getElementById("app");
 
-function q(selector){
-    return root.querySelector(selector);
-}
+/* ======================================================
+   EMBEDDED PRODUCT DATABASE
+   No external JavaScript file is required.
+====================================================== */
 
-var DB = window.ROTORK_ACTUATOR_DB;
+const models = [
 
-if(!DB){
-    q("#
+
+/* IQT */
+
+{
+    id:"IQT125",
+    model:"IQT125",
+    family:"IQT",
+    motion:"quarter-turn",
+    duties:["on-off"],
+    min:50,
+    max:125,
+    tmin:5,
+    tmax:20,
+    power:["1ph-ac","3ph-ac"],
+    evidence:"model"
+},
+
+{
+    id:"IQT250",
+    model:"IQT250",
+    family:"IQT",
+    motion:"quarter-turn",
+    duties:["on-off"],
+    min:100,
+    max:250,
+    tmin:8,
+    tmax:30,
+    power:["1ph-ac","3ph-ac"],
+    evidence:"model"
+},
+
+{
+    id:"IQT500",
+    model:"IQT500",
+    family:"IQT",
+    motion:"quarter-turn",
+    duties:["on-off"],
+    min:200,
+    max:500,
+    tmin:15,
+    tmax:60,
+    power:["1ph-ac","3ph-ac"],
+    evidence:"model"
+},
+
+{
+    id:"IQT1000",
+    model:"IQT1000",
+    family:"IQT",
+    motion:"quarter-turn",
+    duties:["on-off"],
+    min:400,
+    max:1000,
+    tmin:30,
+    tmax:120,
+    power:["1ph-ac","3ph-ac"],
+    evidence:"model"
+},
+
+{
+    id:"
