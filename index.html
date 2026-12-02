@@ -6,7 +6,9 @@
 <title>Rotork US - Electric Actuator Selector</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -23,10 +25,10 @@ body {
 
 .shell {
     border: 1px solid #c9d3db;
-    background: white;
+    background: #fff;
     border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    box-shadow: 0 2px 10px #00000012;
 }
 
 .top {
@@ -73,8 +75,13 @@ body {
     gap: 14px 17px;
 }
 
-.span2 { grid-column: span 2; }
-.span3 { grid-column: span 3; }
+.span2 {
+    grid-column: span 2;
+}
+
+.span3 {
+    grid-column: span 3;
+}
 
 label {
     display: block;
@@ -85,8 +92,7 @@ label {
 }
 
 input,
-select,
-textarea {
+select {
     width: 100%;
     border: 1px solid #b9c5cf;
     border-radius: 3px;
@@ -97,8 +103,7 @@ textarea {
 }
 
 input:focus,
-select:focus,
-textarea:focus {
+select:focus {
     outline: 2px solid #8bc5e6;
     outline-offset: 1px;
 }
@@ -109,6 +114,13 @@ input[readonly] {
 
 .hidden {
     display: none !important;
+}
+
+.progressive {
+    background: #f7fbfd;
+    border: 1px solid #d6e6ef;
+    padding: 11px;
+    border-radius: 4px;
 }
 
 .calc {
@@ -138,7 +150,7 @@ button {
 
 .primary {
     background: #df171e;
-    color: white;
+    color: #fff;
 }
 
 .primary:hover {
@@ -160,9 +172,11 @@ button {
     font-weight: 700;
 }
 
-/* Results */
-
-.results-intro {
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 24px;
+    font-size: 13px;
     background: #eef6fa;
     border: 1px solid #c9dfe9;
     border-radius: 4px;
@@ -170,19 +184,12 @@ button {
     margin-bottom: 15px;
 }
 
-.summary {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px 24px;
-    font-size: 13px;
-}
-
 .candidate {
     border: 1px solid #d6dee5;
-    border-left: 4px solid #df171e;
+    border-left: 4px solid #8799a6;
     padding: 14px;
-    margin-top: 9px;
-    background: white;
+    margin-top: 10px;
+    background: #fff;
 }
 
 .candidate.preferred {
@@ -190,7 +197,12 @@ button {
     border-left-color: #137a45;
 }
 
-.candidate .tag {
+.candidate.review {
+    background: #fffaf0;
+    border-left-color: #d29a16;
+}
+
+.tag {
     font-size: 11px;
     font-weight: 800;
     color: #657783;
@@ -205,8 +217,23 @@ button {
 
 .candidate p {
     font-size: 13px;
-    margin: 0;
+    margin: 4px 0;
     line-height: 1.45;
+}
+
+.metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.pill {
+    font-size: 11px;
+    background: #edf2f5;
+    border: 1px solid #d2dce2;
+    padding: 4px 7px;
+    border-radius: 12px;
 }
 
 .comparison {
@@ -226,7 +253,7 @@ button {
 
 .comparison th {
     background: #173d5d;
-    color: white;
+    color: #fff;
 }
 
 .comparison td:first-child {
@@ -256,25 +283,34 @@ button {
     font-size: 11px;
 }
 
-/* Progressive question highlight */
-
-.progressive {
-    background: #f7fbfd;
-    border: 1px solid #d6e6ef;
-    padding: 11px;
-    border-radius: 4px;
+.dbstatus {
+    float: right;
+    font-size: 11px;
+    color: #667986;
 }
 
-.progressive label {
-    color: #173d5d;
-}
+@media(max-width:760px) {
+    #app {
+        margin: 0;
+        padding: 0;
+    }
 
-@media (max-width: 760px) {
-    #app { margin: 0; padding: 0; }
-    .shell { border: 0; }
-    .grid { grid-template-columns: 1fr; }
-    .span2, .span3 { grid-column: span 1; }
-    .summary { grid-template-columns: 1fr; }
+    .shell {
+        border: 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .span2,
+    .span3 {
+        grid-column: span 1;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
 
     .top,
     .section {
@@ -293,1408 +329,21 @@ button {
 }
 
 @media print {
-    body { background: white; }
-    .actions { display: none; }
-    #app { margin: 0; max-width: none; }
-    .shell { box-shadow: none; }
+    body {
+        background: #fff;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    #app {
+        margin: 0;
+        max-width: none;
+    }
+
+    .shell {
+        box-shadow: none;
+    }
 }
 </style>
-</head>
-
-<body>
-
-<div id="app">
-<div class="shell">
-
-<div class="top">
-    <div class="brand">ROTORK US</div>
-
-    <h1>Electric Actuator Selection Form</h1>
-
-    <p>
-        Minimum required:
-        <b>Valve Type</b>,
-        <b>Application</b>,
-        <b>Torque/Thrust</b>,
-        and <b>Power Supply</b>.
-        Additional questions appear only when required by the application.
-    </p>
-</div>
-
-<form id="selectorForm" onsubmit="return false;">
-
-<section class="section">
-
-<h2>Actuator Configuration</h2>
-
-<div class="grid">
-
-<div>
-<label>Valve Type *</label>
-<select id="valve">
-<option value="">— Select —</option>
-<option>Ball</option>
-<option>Butterfly</option>
-<option>Plug</option>
-<option>Gate</option>
-<option>Globe</option>
-<option>Knife Gate</option>
-<option>Damper</option>
-<option>Control Valve</option>
-</select>
-</div>
-
-<div>
-<label>Application *</label>
-<select id="duty">
-<option value="">— Select —</option>
-<option>On/Off</option>
-<option>Modulating / Positioning</option>
-<option>Emergency Shutdown / ESD</option>
-<option>Fail-Safe on Power Loss</option>
-</select>
-</div>
-
-<div>
-<label>Output Motion</label>
-<input id="motion" readonly placeholder="Determined from valve">
-</div>
-
-
-<!-- MULTI-TURN QUESTIONS -->
-
-<div id="turnsWrap" class="hidden progressive">
-<label>Valve Turns - Closed to Open *</label>
-<input
-    id="turns"
-    type="number"
-    min="0.1"
-    step="0.1"
-    placeholder="Example: 25">
-</div>
-
-<div id="stemWrap" class="hidden progressive">
-<label>Stem Type</label>
-<select id="stem">
-<option value="">— Select —</option>
-<option>Rising</option>
-<option>Non-rising</option>
-<option>Rotating</option>
-<option>Unknown</option>
-</select>
-</div>
-
-
-<!-- LINEAR QUESTIONS -->
-
-<div id="strokeWrap" class="hidden progressive">
-<label>Valve Stroke *</label>
-<input
-    id="stroke"
-    type="number"
-    min="0.1"
-    step="any"
-    placeholder="Enter stroke">
-</div>
-
-<div id="strokeUnitWrap" class="hidden progressive">
-<label>Stroke Units</label>
-<select id="strokeUnit">
-<option>mm</option>
-<option>in</option>
-</select>
-</div>
-
-
-<!-- MECHANICAL REQUIREMENT -->
-
-<div>
-<label id="reqLabel">Required Torque *</label>
-<input
-    id="req"
-    type="number"
-    min="0"
-    step="any"
-    placeholder="Enter value">
-</div>
-
-<div>
-<label>Units *</label>
-<select id="unit">
-<option>Nm</option>
-<option>lbf·ft</option>
-<option>lbf·in</option>
-</select>
-</div>
-
-<div>
-<label>Safety Factor</label>
-<input
-    id="sf"
-    type="number"
-    min="1"
-    max="3"
-    step="0.05"
-    value="1.25">
-</div>
-
-
-<div>
-<label>Valve MAST</label>
-<input
-    id="mast"
-    type="number"
-    min="0"
-    step="any"
-    placeholder="Recommended">
-</div>
-
-<div>
-<label>Operating Time (seconds)</label>
-<input
-    id="time"
-    type="number"
-    min="0"
-    step="any"
-    placeholder="Optional">
-</div>
-
-<div>
-<label>Power Supply *</label>
-<select id="power">
-<option value="">— Select —</option>
-<option>120 V AC, 1 phase</option>
-<option>230 V AC, 1 phase</option>
-<option>460 V AC, 3 phase</option>
-<option>24 VDC</option>
-<option>Other / TBD</option>
-</select>
-</div>
-
-
-<!-- ENVIRONMENT -->
-
-<div>
-<label>Hazardous Area</label>
-<select id="haz">
-<option>No</option>
-<option>Yes</option>
-</select>
-</div>
-
-<div id="certWrap" class="hidden progressive">
-<label>Required Certification</label>
-<select id="cert">
-<option value="">— Select —</option>
-<option>NEC / Class & Division</option>
-<option>ATEX</option>
-<option>IECEx</option>
-<option>CSA / cCSAus</option>
-</select>
-</div>
-
-
-<!-- CONTROLS -->
-
-<div>
-<label>Controls</label>
-<select id="control">
-<option>Discrete Open / Close</option>
-<option>4–20 mA</option>
-<option>Network / Fieldbus</option>
-<option>Other / TBD</option>
-</select>
-</div>
-
-
-<!-- FAIL SAFE -->
-
-<div id="safeWrap" class="hidden progressive">
-<label>Required Safe Action</label>
-<select id="safe">
-<option>Fail Closed</option>
-<option>Fail Open</option>
-<option>Fail in Place</option>
-<option>Fail to Defined Position</option>
-</select>
-</div>
-
-<div id="silWrap" class="hidden progressive">
-<label>SIL Requirement</label>
-<select id="sil">
-<option>None</option>
-<option>SIL 1</option>
-<option>SIL 2</option>
-<option>SIL 3</option>
-</select>
-</div>
-
-
-<!-- CALCULATED OUTPUT -->
-
-<div class="span2">
-<label>Calculated Design Requirement</label>
-
-<div id="calc" class="calc">
-Complete torque/thrust and safety-factor inputs.
-</div>
-</div>
-
-</div>
-
-
-<div class="actions">
-<button
-    id="selectBtn"
-    type="button"
-    class="primary">
-Find Candidate Actuators
-</button>
-</div>
-
-<div
-    id="message"
-    class="status"
-    aria-live="polite">
-</div>
-
-</section>
-
-
-<!-- RESULTS -->
-
-<section
-    id="resultsSection"
-    class="section hidden">
-
-<h2>Candidate Actuator Comparison</h2>
-
-<div class="results-intro">
-
-<div
-    id="summary"
-    class="summary">
-</div>
-
-</div>
-
-<div id="candidates"></div>
-
-<div id="compareWrap"></div>
-
-<div class="notice">
-
-<b>Preliminary selection only.</b>
-
-Exact actuator size, output setting, MAST, duty,
-operating time, voltage, control configuration,
-mounting and certification must be verified using
-current approved Rotork sizing/configuration tools
-and controlled product documentation.
-
-</div>
-
-
-<div class="actions">
-
-<button
-    type="button"
-    id="editBtn"
-    class="secondary">
-Edit Inputs
-</button>
-
-<button
-    type="button"
-    id="printBtn"
-    class="secondary">
-Print
-</button>
-
-<button
-    type="button"
-    id="resetBtn"
-    class="primary">
-Start New Selection
-</button>
-
-</div>
-
-</section>
-
-</form>
-
-
-<div class="footer">
-© Rotork · Electric Actuator Selector Prototype
-</div>
-
-</div>
-</div>
-
-
-<script>
-
-(() => {
-
-const root = document.querySelector("#app");
-
-const q = selector => root.querySelector(selector);
-
-const valveMotion = {
-
-    "Ball": "Quarter-turn",
-    "Butterfly": "Quarter-turn",
-    "Plug": "Quarter-turn",
-
-    "Gate": "Multi-turn",
-
-    "Globe": "Linear",
-    "Knife Gate": "Linear",
-    "Control Valve": "Linear",
-
-    "Damper": "Quarter-turn"
-};
-
-
-/* -----------------------------------------------------
-   UNIT CONVERSIONS
------------------------------------------------------ */
-
-function torqueToNm(value, unit) {
-
-    if (unit === "Nm")
-        return value;
-
-    if (unit === "lbf·ft")
-        return value * 1.355817948;
-
-    if (unit === "lbf·in")
-        return value * 0.112984829;
-
-    return value;
-}
-
-
-/* -----------------------------------------------------
-   UPDATE PROGRESSIVE FIELDS
------------------------------------------------------ */
-
-function updateForm() {
-
-    const valve =
-        q("#valve").value;
-
-    const motion =
-        valveMotion[valve] || "";
-
-    q("#motion").value =
-        motion;
-
-
-    const multiTurn =
-        motion === "Multi-turn";
-
-    const linear =
-        motion === "Linear";
-
-
-    /* Multi-turn-specific questions */
-
-    q("#turnsWrap")
-        .classList.toggle(
-            "hidden",
-            !multiTurn
-        );
-
-    q("#stemWrap")
-        .classList.toggle(
-            "hidden",
-            !multiTurn
-        );
-
-
-    /* Linear-specific questions */
-
-    q("#strokeWrap")
-        .classList.toggle(
-            "hidden",
-            !linear
-        );
-
-    q("#strokeUnitWrap")
-        .classList.toggle(
-            "hidden",
-            !linear
-        );
-
-
-    /* Torque vs thrust wording */
-
-    q("#reqLabel").textContent =
-        linear
-        ? "Required Thrust *"
-        : "Required Torque *";
-
-
-    /* Fail-safe progressive questions */
-
-    const failSafe =
-        /ESD|Fail-Safe/
-        .test(
-            q("#duty").value
-        );
-
-    q("#safeWrap")
-        .classList.toggle(
-            "hidden",
-            !failSafe
-        );
-
-    q("#silWrap")
-        .classList.toggle(
-            "hidden",
-            !failSafe
-        );
-
-
-    /* Hazardous-area certification */
-
-    q("#certWrap")
-        .classList.toggle(
-            "hidden",
-            q("#haz").value !== "Yes"
-        );
-
-
-    return calculateRequirement();
-
-}
-
-
-/* -----------------------------------------------------
-   CALCULATIONS
------------------------------------------------------ */
-
-function calculateRequirement() {
-
-    const motion =
-        q("#motion").value;
-
-    const multiTurn =
-        motion === "Multi-turn";
-
-    const inputValue =
-        Math.max(
-            0,
-            Number(q("#req").value) || 0
-        );
-
-    const sf =
-        Math.max(
-            1,
-            Number(q("#sf").value) || 1
-        );
-
-    const unit =
-        q("#unit").value;
-
-
-    /*
-       Current prototype:
-       torque-based calculations are normalized to Nm.
-    */
-
-    const baseNm =
-        torqueToNm(
-            inputValue,
-            unit
-        );
-
-    const design =
-        baseNm * sf;
-
-
-    /* MAST */
-
-    const mastInput =
-        Math.max(
-            0,
-            Number(q("#mast").value) || 0
-        );
-
-    const mastNm =
-        mastInput
-        ? torqueToNm(
-            mastInput,
-            unit
-        )
-        : 0;
-
-
-    /* Multi-turn operating speed */
-
-    const turns =
-        Math.max(
-            0,
-            Number(q("#turns").value) || 0
-        );
-
-    const operatingTime =
-        Math.max(
-            0,
-            Number(q("#time").value) || 0
-        );
-
-
-    let requiredRPM = 0;
-
-    if (
-        multiTurn &&
-        turns &&
-        operatingTime
-    ) {
-
-        requiredRPM =
-            turns /
-            (operatingTime / 60);
-
-    }
-
-
-    /* Render calculation */
-
-    if (!inputValue) {
-
-        q("#calc").innerHTML =
-            "Complete torque/thrust and safety-factor inputs.";
-
-    }
-
-    else {
-
-        let output =
-            `<b>
-                ${design.toFixed(1)}
-                Nm design torque
-             </b>`;
-
-
-        if (mastNm) {
-
-            if (design > mastNm) {
-
-                output +=
-                    ` ·
-                    <span class="error">
-                    STOP: exceeds entered MAST
-                    </span>`;
-
-            }
-
-            else {
-
-                output +=
-                    ` ·
-                    <span class="ok">
-                    MAST check passes
-                    </span>`;
-
-            }
-
-        }
-
-
-        if (requiredRPM) {
-
-            output +=
-                ` · Required output speed:
-                <b>
-                ${requiredRPM.toFixed(2)} rpm
-                </b>`;
-
-        }
-
-
-        q("#calc").innerHTML =
-            output;
-
-    }
-
-
-    return {
-
-        design,
-
-        mastNm,
-
-        requiredRPM,
-
-        failSafe:
-            /ESD|Fail-Safe/
-            .test(
-                q("#duty").value
-            )
-
-    };
-
-}
-
-
-/* -----------------------------------------------------
-   CANDIDATE LOGIC
-   FAMILY-LEVEL PROTOTYPE ONLY
------------------------------------------------------ */
-
-function getCandidates(
-    designTorque,
-    failSafe
-) {
-
-    const motion =
-        q("#motion").value;
-
-    const duty =
-        q("#duty").value;
-
-
-    /*
-       FAIL-SAFE / ESD
-    */
-
-    if (failSafe) {
-
-        if (designTorque <= 150) {
-
-            return [
-                "Schischek ExMax",
-                "NOAH SR",
-                "Skilmatic SI"
-            ];
-
-        }
-
-        if (designTorque <= 500) {
-
-            return [
-                "NOAH SR",
-                "Skilmatic SI"
-            ];
-
-        }
-
-        return [
-            "Skilmatic SI",
-            "Engineered safety solution"
-        ];
-
-    }
-
-
-    /*
-       QUARTER-TURN
-    */
-
-    if (motion === "Quarter-turn") {
-
-        if (
-            duty.includes(
-                "Modulating"
-            )
-        ) {
-
-            if (
-                designTorque <= 113
-            ) {
-
-                return [
-                    "IQTM",
-                    "NOAH NA",
-                    "CMQ"
-                ];
-
-            }
-
-            return [
-                "IQTM",
-                "NOAH NA",
-                "RCEL"
-            ];
-
-        }
-
-
-        if (
-            designTorque <= 90
-        ) {
-
-            return [
-                "IQT",
-                "NOAH SA",
-                "RCEL"
-            ];
-
-        }
-
-
-        if (
-            designTorque <= 2452
-        ) {
-
-            return [
-                "RCEL",
-                "IQT",
-                "NOAH NA"
-            ];
-
-        }
-
-
-        return [
-            "IQ + IW",
-            "Geared quarter-turn solution"
-        ];
-
-    }
-
-
-    /*
-       MULTI-TURN
-    */
-
-    if (motion === "Multi-turn") {
-
-        if (
-            duty.includes(
-                "Modulating"
-            )
-        ) {
-
-            return [
-                "IQM",
-                "Hanbay M/R"
-            ];
-
-        }
-
-        return [
-            "IQ",
-            "Hanbay M/R"
-        ];
-
-    }
-
-
-    /*
-       LINEAR
-    */
-
-    return [
-        "CML / CMA",
-        "NOAH NL",
-        "Schischek Run"
-    ];
-
-}
-
-
-/* -----------------------------------------------------
-   CANDIDATE COMPARISON
------------------------------------------------------ */
-
-function buildComparison(
-    candidates,
-    calculation
-) {
-
-    const choices =
-        candidates.slice(0,3);
-
-    if (!choices.length)
-        return "";
-
-
-    const area =
-        q("#haz").value === "Yes"
-        ? (
-            q("#cert").value ||
-            "Hazardous"
-        )
-        : "Safe area";
-
-
-    const motion =
-        q("#motion").value;
-
-
-    let html = `
-
-    <table class="comparison">
-
-    <thead>
-
-    <tr>
-        <th>
-        Comparison
-        </th>
-
-        ${choices
-        .map(
-            name =>
-            `<th>${name}</th>`
-        )
-        .join("")}
-
-    </tr>
-
-    </thead>
-
-    <tbody>
-
-    `;
-
-
-    const rows = [
-
-        [
-            "Role",
-            ...choices.map(
-                (x,i) =>
-                i === 0
-                ? "Preferred starting point"
-                : "Alternative"
-            )
-        ],
-
-        [
-            "Motion",
-            ...choices.map(
-                () => motion
-            )
-        ],
-
-        [
-            "Application",
-            ...choices.map(
-                () =>
-                q("#duty").value
-            )
-        ],
-
-        [
-            "Design requirement",
-            ...choices.map(
-                () =>
-                calculation.design
-                .toFixed(1)
-                +
-                " Nm"
-            )
-        ],
-
-        [
-            "Installation",
-            ...choices.map(
-                () =>
-                area
-            )
-        ],
-
-        [
-            "Controls",
-            ...choices.map(
-                () =>
-                q("#control").value
-            )
-        ],
-
-        [
-            "Main verification",
-            ...choices.map(
-                product => {
-
-                    if (
-                        /SR|Skilmatic|Schischek/
-                        .test(product)
-                        &&
-                        calculation.failSafe
-                    ) {
-
-                        return (
-                            "Verify safe-state torque, " +
-                            "trigger, failure direction " +
-                            "and safety architecture"
-                        );
-
-                    }
-
-                    if (
-                        motion ===
-                        "Multi-turn"
-                    ) {
-
-                        return (
-                            "Verify exact actuator size, " +
-                            "available output speed, " +
-                            "valve turns, duty, " +
-                            "stem arrangement and MAST"
-                        );
-
-                    }
-
-                    return (
-                        "Verify exact size, duty, " +
-                        "speed, mounting, certification " +
-                        "and output setting"
-                    );
-
-                }
-            )
-        ]
-
-    ];
-
-
-    rows.forEach(row => {
-
-        html += "<tr>";
-
-        row.forEach(cell => {
-
-            html +=
-                `<td>${cell}</td>`;
-
-        });
-
-        html += "</tr>";
-
-    });
-
-
-    html +=
-        "</tbody></table>";
-
-
-    return html;
-
-}
-
-
-/* -----------------------------------------------------
-   FIND CANDIDATES
------------------------------------------------------ */
-
-q("#selectBtn")
-.addEventListener(
-    "click",
-    () => {
-
-    q("#message").textContent =
-        "";
-
-
-    const valve =
-        q("#valve").value;
-
-    const duty =
-        q("#duty").value;
-
-    const motion =
-        q("#motion").value;
-
-
-    /*
-       Required inputs
-    */
-
-    if (
-        !valve ||
-        !duty ||
-        !q("#req").value ||
-        !q("#power").value
-    ) {
-
-        q("#message").innerHTML =
-            `<span class="error">
-            Complete all required fields marked with *.
-            </span>`;
-
-        return;
-
-    }
-
-
-    /*
-       Gate / multi-turn requires valve turns
-    */
-
-    if (
-        motion ===
-        "Multi-turn"
-        &&
-        !q("#turns").value
-    ) {
-
-        q("#message").innerHTML =
-            `<span class="error">
-            Enter the valve turns from fully closed
-            to fully open.
-            </span>`;
-
-        q("#turns").focus();
-
-        return;
-
-    }
-
-
-    /*
-       Linear requires stroke
-    */
-
-    if (
-        motion ===
-        "Linear"
-        &&
-        !q("#stroke").value
-    ) {
-
-        q("#message").innerHTML =
-            `<span class="error">
-            Enter the required valve stroke.
-            </span>`;
-
-        q("#stroke").focus();
-
-        return;
-
-    }
-
-
-    const calculation =
-        updateForm();
-
-
-    /*
-       MAST hard stop
-    */
-
-    if (
-        calculation.mastNm &&
-        calculation.design >
-        calculation.mastNm
-    ) {
-
-        q("#message").innerHTML =
-            `<span class="error">
-            Selection stopped:
-            calculated design torque exceeds
-            entered valve MAST.
-            </span>`;
-
-        return;
-
-    }
-
-
-    const candidates =
-        getCandidates(
-            calculation.design,
-            calculation.failSafe
-        );
-
-
-    /*
-       Summary
-    */
-
-    let summary = `
-
-    <div>
-    <b>Valve:</b>
-    ${valve}
-    </div>
-
-    <div>
-    <b>Application:</b>
-    ${duty}
-    </div>
-
-    <div>
-    <b>Motion:</b>
-    ${motion}
-    </div>
-
-    <div>
-    <b>Design requirement:</b>
-    ${calculation.design.toFixed(1)}
-    Nm
-    </div>
-
-    `;
-
-
-    /*
-       Multi-turn summary
-    */
-
-    if (
-        motion ===
-        "Multi-turn"
-    ) {
-
-        summary += `
-
-        <div>
-        <b>Valve turns:</b>
-        ${q("#turns").value}
-        </div>
-
-        <div>
-        <b>Stem:</b>
-        ${q("#stem").value || "Not specified"}
-        </div>
-
-        <div>
-        <b>Required output speed:</b>
-        ${
-            calculation.requiredRPM
-            ?
-            calculation.requiredRPM
-            .toFixed(2)
-            +
-            " rpm"
-            :
-            "Operating time not specified"
-        }
-        </div>
-
-        `;
-
-    }
-
-
-    /*
-       Linear summary
-    */
-
-    if (
-        motion ===
-        "Linear"
-    ) {
-
-        summary += `
-
-        <div>
-        <b>Stroke:</b>
-        ${q("#stroke").value}
-        ${q("#strokeUnit").value}
-        </div>
-
-        `;
-
-    }
-
-
-    summary += `
-
-    <div>
-    <b>Power:</b>
-    ${q("#power").value}
-    </div>
-
-    <div>
-    <b>Area:</b>
-    ${
-        q("#haz").value === "Yes"
-        ?
-        (
-            q("#cert").value ||
-            "Hazardous"
-        )
-        :
-        "Safe area"
-    }
-    </div>
-
-    `;
-
-
-    q("#summary").innerHTML =
-        summary;
-
-
-    /*
-       Candidate cards
-    */
-
-    q("#candidates").innerHTML =
-        candidates
-        .map(
-            (product,index) => `
-
-            <div class="
-            candidate
-            ${
-                index === 0
-                ?
-                "preferred"
-                :
-                ""
-            }">
-
-            <div class="tag">
-
-            ${
-                index === 0
-                ?
-                "PREFERRED STARTING POINT"
-                :
-                "ALTERNATIVE " + index
-            }
-
-            </div>
-
-            <h3>
-            ${product}
-            </h3>
-
-            <p>
-
-            ${
-                index === 0
-                ?
-                "Best family-level fit from the current prototype selection rules."
-                :
-                "Compare this product where certification, controls, mounting, availability, speed or architecture favor the alternative."
-            }
-
-            </p>
-
-            </div>
-
-            `
-        )
-        .join("");
-
-
-    /*
-       Comparison table
-    */
-
-    q("#compareWrap").innerHTML =
-        buildComparison(
-            candidates,
-            calculation
-        );
-
-
-    q("#resultsSection")
-        .classList
-        .remove(
-            "hidden"
-        );
-
-
-    q("#resultsSection")
-        .scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-});
-
-
-/* -----------------------------------------------------
-   LIVE UPDATE EVENTS
------------------------------------------------------ */
-
-[
-    "#valve",
-    "#duty",
-    "#req",
-    "#unit",
-    "#sf",
-    "#mast",
-    "#haz",
-    "#turns",
-    "#time",
-    "#stroke"
-]
-.forEach(id => {
-
-    q(id)
-    .addEventListener(
-        "input",
-        updateForm
-    );
-
-});
-
-
-/* -----------------------------------------------------
-   RESULTS BUTTONS
------------------------------------------------------ */
-
-q("#editBtn")
-.addEventListener(
-    "click",
-    () => {
-
-    q("#selectorForm")
-    .scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-});
-
-
-q("#printBtn")
-.addEventListener(
-    "click",
-    () => {
-
-    window.print();
-
-});
-
-
-q("#resetBtn")
-.addEventListener(
-    "click",
-    () => {
-
-    q("#selectorForm")
-        .reset();
-
-    q("#resultsSection")
-        .classList
-        .add(
-            "hidden"
-        );
-
-    q("#message")
-        .textContent =
-        "";
-
-    updateForm();
-
-    q("#selectorForm")
-        .scrollIntoView({
-            behavior: "smooth"
-        });
-
-});
-
-
-/* Initialize */
-
-updateForm();
-
-})();
-
-</script>
-
-</body>
-</html>
